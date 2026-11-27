@@ -298,6 +298,32 @@ header.nav, section, footer { position: relative; z-index: 1; }
 }
 .cta-inner p { margin: 0; color: var(--ink-2); font-size: 15px; }
 
+/* ---------------------------- 团队项目入口 ---------------------------- */
+.team-band { padding: 0 0 88px; }
+.team-inner {
+  display: flex; align-items: center; gap: 26px; flex-wrap: wrap;
+  padding: 38px 44px; border-radius: 28px;
+  background: linear-gradient(120deg, var(--sage-soft), var(--paper-2));
+  border: 1px solid var(--line);
+}
+.team-mark {
+  width: 64px; height: 64px; flex: none; border-radius: 20px;
+  background: var(--surface); border: 1px solid var(--line);
+  display: grid; place-items: center; font-size: 30px;
+  box-shadow: var(--shadow);
+}
+.team-text { flex: 1; min-width: 240px; }
+.team-badge {
+  display: inline-block; font-size: 12px; letter-spacing: 2px; font-weight: 700;
+  color: #4C6B57; background: var(--surface); border: 1px solid var(--sage);
+  border-radius: 999px; padding: 4px 14px; margin-bottom: 10px;
+}
+.team-text h2 {
+  font-family: var(--serif); font-size: clamp(20px, 2.3vw, 26px);
+  letter-spacing: 1.2px; margin: 0 0 6px;
+}
+.team-text p { margin: 0; color: var(--ink-2); font-size: 14.5px; }
+
 /* ---------------------------- 联系 ---------------------------- */
 .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .contact { padding: 22px 24px; display: flex; align-items: center; gap: 16px; }
