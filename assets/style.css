@@ -392,6 +392,37 @@ header.nav, section, footer { position: relative; z-index: 1; }
   gap: 20px; flex-wrap: wrap;
 }
 .next-band p { margin: 0; font-family: var(--serif); font-size: 17px; letter-spacing: 1px; }
+.band-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* ---------------------------- 团队项目页 ---------------------------- */
+.team-hero {
+  display: flex; align-items: center; gap: 26px; flex-wrap: wrap;
+  padding: 42px 46px; border-radius: 28px;
+  background: linear-gradient(120deg, var(--sage-soft), var(--paper-2));
+  border: 1px solid var(--line);
+  margin-bottom: 34px;
+}
+.team-hero-mark {
+  width: 76px; height: 76px; flex: none; border-radius: 24px;
+  background: var(--surface); border: 1px solid var(--line);
+  display: grid; place-items: center; font-size: 36px;
+  box-shadow: var(--shadow);
+}
+.team-hero-text { flex: 1; min-width: 260px; }
+.team-hero-text h2 {
+  font-family: var(--serif); font-size: clamp(24px, 3vw, 32px);
+  letter-spacing: 1.4px; margin: 10px 0 10px;
+}
+.team-hero-text p { margin: 0; color: var(--ink-2); font-size: 15px; max-width: 52ch; }
+
+.team-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 28px; }
+.team-card { padding: 28px 30px; }
+.team-card h3 {
+  font-family: var(--serif); font-size: 16px; letter-spacing: 1.6px;
+  color: var(--clay-deep); margin: 0 0 14px;
+}
+.chips-center { justify-content: center; margin-bottom: 10px; }
+.chips-center span { font-size: 13px; padding: 6px 15px; }
 
 /* ---------------------------- 页脚 ---------------------------- */
 .foot {
@@ -413,6 +444,7 @@ header.nav, section, footer { position: relative; z-index: 1; }
   .about-grid { grid-template-columns: 1fr; }
   .proj-grid { grid-template-columns: 1fr; }
   .skill-cols { grid-template-columns: 1fr; }
+  .team-detail { grid-template-columns: 1fr; }
 }
 @media (max-width: 768px) {
   .nav-links { gap: 16px; font-size: 14px; }
@@ -422,6 +454,7 @@ header.nav, section, footer { position: relative; z-index: 1; }
   .skill-panel { padding: 26px 24px; }
   .contact-grid { grid-template-columns: 1fr; }
   .cta-inner { padding: 32px 26px; }
+  .team-hero { padding: 28px 24px; }
   .btn { min-height: 44px; }
   .facts { gap: 24px; }
 }
