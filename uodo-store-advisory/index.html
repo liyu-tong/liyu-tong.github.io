@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UODO 银饰门店诊断与增长建议方案</title>
+  <meta name="description" content="基于公开资料的 UODO 银饰门店经营诊断：优势、待验证问题、30/60/90 天增长动作与店主访谈提纲。">
+  <style>
+    :root {
+      --paper: #F6F3EC;
+      --surface: #FFFDF9;
+      --surface-2: #EFEBE1;
+      --ink: #282B29;
+      --ink-2: #585E59;
+      --muted: #8A8D86;
+      --line: #E2DCD0;
+      --silver: #B8C0C3;
+      --steel: #53676A;
+      --teal: #2F6B68;
+      --teal-soft: #E4EFEC;
+      --clay-soft: #F2E8DF;
+      --danger: #8A4E3E;
+      --radius: 22px;
+      --radius-sm: 14px;
+      --shadow: 0 14px 36px rgba(40, 43, 41, .08);
+      --sans: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", Georgia, serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, 90vw); margin: 0 auto; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(246, 243, 236, .88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      font-family: var(--serif);
+      font-weight: 700;
+      letter-spacing: 2px;
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 20px;
+      font-size: 14px;
+      color: var(--ink-2);
+    }
+    .nav-links a:hover { color: var(--teal); }
+    .nav-links a.active { color: var(--teal); border-bottom: 2px solid var(--teal); padding-bottom: 2px; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: #252927;
+      color: #F8F4EC;
+      padding: 86px 0 72px;
+    }
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(184, 192, 195, .18);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero::before { width: 360px; height: 360px; right: -120px; top: -130px; }
+    .hero::after { width: 220px; height: 220px; left: -80px; bottom: -100px; }
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 42px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(184, 192, 195, .32);
+      border-radius: 999px;
+      padding: 6px 14px;
+      color: #D8E1DF;
+      font-size: 13px;
+      letter-spacing: 1.6px;
+      margin-bottom: 22px;
+      background: rgba(255, 255, 255, .05);
+    }
+    h1 {
+      margin: 0 0 18px;
+      font-family: var(--serif);
+      font-size: clamp(34px, 5vw, 56px);
+      line-height: 1.18;
+      letter-spacing: 2px;
+    }
+    .hero-lead {
+      margin: 0 0 28px;
+      max-width: 58ch;
+      color: #D6D8D2;
+      font-size: 17px;
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(222, 186, 130, .55);
+      border-radius: 999px;
+      padding: 6px 16px;
+      color: #EBD5AC;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+      background: rgba(154, 107, 47, .18);
+    }
+    .status-badge::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #D9A94E;
+      flex: none;
+    }
+    .conclusion {
+      border: 1px solid rgba(184, 192, 195, .28);
+      border-left: 3px solid #7FA8A3;
+      border-radius: 0 14px 14px 0;
+      background: rgba(255, 255, 255, .06);
+      padding: 14px 18px;
+      margin: 0 0 26px;
+      max-width: 62ch;
+      font-size: 15px;
+      color: #EDEBE3;
+    }
+    .conclusion b { color: #C7DEDA; display: block; font-size: 13px; letter-spacing: 1.5px; margin-bottom: 4px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      padding: 12px 24px;
+      font-size: 15px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .btn-solid { background: var(--teal); color: #fff; }
+    .btn-solid:hover { transform: translateY(-2px); }
+    .btn-line { background: rgba(255,255,255,.06); color: #F8F4EC; border-color: rgba(184,192,195,.35); }
+    .btn-line:hover { border-color: var(--silver); }
+
+    .stat-card {
+      border: 1px solid rgba(184, 192, 195, .25);
+      border-radius: var(--radius);
+      padding: 26px;
+      background: rgba(255,255,255,.06);
+    }
+    .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .stat b {
+      display: block;
+      font-family: var(--serif);
+      font-size: 30px;
+      letter-spacing: 1px;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat span { color: #C9CDC7; font-size: 13px; }
+    .note-small { margin: 18px 0 0; color: #B7BCB5; font-size: 12.5px; }
+
+    section { padding: 76px 0; }
+    .section-head { margin-bottom: 36px; }
+    .section-no {
+      display: block;
+      color: var(--teal);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      margin-bottom: 8px;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-family: var(--serif);
+      font-size: clamp(26px, 3vw, 34px);
+      letter-spacing: 1.5px;
+    }
+    .section-sub { margin: 0; color: var(--muted); max-width: 72ch; }
+
+    .notice {
+      border: 1px solid #E7C9BE;
+      background: #FBEFEA;
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+      color: var(--danger);
+      font-size: 14.5px;
+    }
+    .notice strong { color: #6E3C30; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+    .card h3 {
+      margin: 0 0 10px;
+      font-family: var(--serif);
+      font-size: 19px;
+      letter-spacing: .8px;
+    }
+    .card p { margin: 0; color: var(--ink-2); }
+    .tag {
+      display: inline-flex;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12.5px;
+      color: var(--steel);
+      background: var(--teal-soft);
+      margin-bottom: 14px;
+    }
+
+    .evidence-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; }
+    th, td { padding: 16px 18px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { color: var(--ink); font-size: 13px; letter-spacing: 1.4px; background: var(--surface-2); }
+    td { color: var(--ink-2); font-size: 14.5px; }
+    tr:last-child td { border-bottom: 0; }
+
+    .issue { display: grid; grid-template-columns: .8fr 1.2fr; gap: 22px; }
+    .issue-title h3 { margin: 0 0 8px; }
+    .issue-title p { color: var(--muted); font-size: 14px; }
+    .issue-body { display: grid; gap: 14px; }
+    .issue-block { border-left: 3px solid var(--silver); padding-left: 16px; }
+    .issue-block b { display: block; font-size: 13px; letter-spacing: 1.2px; color: var(--steel); margin-bottom: 4px; }
+
+    .roadmap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .phase {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .phase-head { padding: 24px 26px; border-bottom: 1px solid var(--line); }
+    .phase-head .day { color: var(--teal); font-size: 13px; font-weight: 700; letter-spacing: 1.6px; }
+    .phase-head h3 { margin: 6px 0 0; font-family: var(--serif); font-size: 21px; }
+    .phase-body { padding: 22px 26px; }
+    .phase-body ul { margin: 0; padding-left: 18px; color: var(--ink-2); }
+    .phase-body li { margin: 10px 0; }
+    .phase-output, .phase-metric {
+      margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line);
+      color: var(--muted); font-size: 13.5px;
+    }
+    .phase-output b, .phase-metric b { display: block; color: var(--steel); font-size: 12.5px; letter-spacing: 1.4px; margin-bottom: 4px; }
+    .phase-metric { color: var(--steel); }
+    .phase-body { display: flex; flex-direction: column; }
+    .phase-output + .phase-metric { margin-top: 0; border-top: 0; padding-top: 0; }
+
+    .deliverables { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .deliverable {
+      display: flex;
+      gap: 12px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+    }
+    .deliverable .num {
+      flex: none;
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .deliverable b { display: block; }
+    .deliverable span { color: var(--ink-2); font-size: 14px; }
+
+    details {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    summary {
+      cursor: pointer;
+      padding: 18px 20px;
+      font-weight: 600;
+      color: var(--ink);
+      list-style: none;
+    }
+    summary::before { content: "＋"; color: var(--teal); margin-right: 10px; }
+    details[open] summary::before { content: "－"; }
+    details .detail-body { padding: 0 20px 20px; color: var(--ink-2); }
+    .quote {
+      border-left: 3px solid var(--teal);
+      padding: 14px 16px;
+      background: var(--teal-soft);
+      border-radius: 0 12px 12px 0;
+      color: var(--ink);
+    }
+
+    .source-list { margin: 0; padding-left: 18px; color: var(--ink-2); }
+    .source-list li { margin: 10px 0; }
+    .source-list a { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
+
+    .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 24px; }
+    .tier .tag { margin-bottom: 10px; }
+
+    .to-top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 60;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--teal);
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: opacity .25s ease, transform .25s ease, visibility .25s;
+    }
+    .to-top.show { opacity: 1; visibility: visible; transform: none; }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .55s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .btn, .to-top { transition: none; }
+    }
+
+    .notice.amber { border-color: #E3CFA6; background: #F5EBDA; color: var(--amber); }
+    .notice.amber strong { color: #7A5522; }
+    .tag.clay { color: #8A5A44; background: var(--clay-soft); }
+    td .pill {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 12px;
+      background: var(--teal-soft);
+      color: var(--steel);
+      white-space: nowrap;
+      margin-top: 6px;
+    }
+    .foot-note { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); color: var(--muted); font-size: 13px; }
+
+    footer {
+      padding: 34px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .footer-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .grid-3, .grid-2, .roadmap, .tiers { grid-template-columns: 1fr; }
+      .issue { grid-template-columns: 1fr; }
+      .stat-row { grid-template-columns: 1fr; }
+      .topbar-inner { flex-direction: column; align-items: flex-start; gap: 6px; padding-bottom: 10px; }
+      .nav-links {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        max-width: 100%;
+        padding-bottom: 6px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .nav-links a { white-space: nowrap; }
+    }
+    @media (max-width: 560px) {
+      section { padding: 54px 0; }
+      .card, .phase-body, .phase-head { padding-left: 20px; padding-right: 20px; }
+      .hero { padding: 58px 0 48px; }
+      .deliverables { grid-template-columns: 1fr; }
+      .to-top { right: 14px; bottom: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">UODO 诊断方案</a>
+      <nav class="nav-links" aria-label="页面导航">
+        <a href="#evidence">资料口径</a>
+        <a href="#strengths">优势</a>
+        <a href="#issues">待验证问题</a>
+        <a href="#roadmap">行动路线</a>
+        <a href="#proposal">提案价值</a>
+        <a href="#interview">访谈提纲</a>
+        <a href="#sources">资料来源</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">课程调研 · 门店经营诊断 · 增长建议</span>
+          <h1>UODO 银饰门店诊断与增长建议方案</h1>
+          <span class="status-badge">公开资料诊断 · 店主访谈待完成</span>
+          <p class="hero-lead">
+            基于 2026 年 12 月 2 日公开可见的小红书主页、置顶笔记与商品卡信息，梳理门店已有优势、待验证问题和 90 天低成本增长动作。店主访谈尚未完成，后台经营数据均未取得。
+          </p>
+          <div class="conclusion">
+            <b>一句话结论</b>
+            UODO 已有内容基础、信任卖点和爆款商品；下一步重点是补齐购买决策承接、评论问题内容化、场景化商品组合与口碑复购沉淀。
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-solid" href="#roadmap">查看行动路线</a>
+            <a class="btn btn-line" href="#interview">访谈提纲与记录模板</a>
+          </div>
+        </div>
+        <aside class="stat-card" aria-label="公开页面可见数据">
+          <div class="stat-row">
+            <div class="stat"><b>9639</b><span>主页粉丝</span></div>
+            <div class="stat"><b>8902</b><span>获赞与收藏</span></div>
+            <div class="stat"><b>1321</b><span>盘缠手链公开已售</span></div>
+          </div>
+          <p class="note-small">以上为公开页面可见数字，检索日期 2026-12-02；不含后台销售、成本、库存、复购与退款数据，相关经营数据待核实。</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="evidence">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-no">01 / EVIDENCE</span>
+          <h2>资料口径：哪些是公开事实，哪些仍待核实</h2>
+          <p class="section-sub">本方案不把网页观察写成后台结论。未能从公开页面获得的经营信息，统一列入访谈和数据核验清单。</p>
+        </div>
+
+        <div class="notice">
+          <strong>沟通状态说明：</strong>店主访谈尚未完成。本页面不出现“已联系老板”“已实地洽谈”“老板已确认”等表述；所有店主观点栏在真实沟通前保持待填写。
+        </div>
+
+        <div class="grid-3" style="margin-top:24px;">
+          <article class="card">
+            <span class="tag">公开观察</span>
+            <h3>可直接引用的页面事实</h3>
+            <p>主账号公开显示粉丝 9639、获赞与收藏 8902；主页简介写明真金真银、全国复检、假一赔十；置顶笔记围绕叠戴银镯和 DIY 盘缠手链。</p>
+          </article>
+          <article class="card">
+            <span class="tag">待验证假设</span>
+            <h3>由评论与内容缺口推导</h3>
+            <p>评论反复询问材质、克重、尺寸、佩戴舒适度、男士款和购买渠道；这些信号提示主页信息承接和内容沉淀可能存在改进空间。</p>
+          </article>
+          <article class="card">
+            <span class="tag">不可推断</span>
+            <h3>必须补充后台或访谈信息</h3>
+            <p>线下门店地址、每日订单、客单价、毛利率、库存周转、客户画像、复购率、退款率、广告投入和私域会员规模均未取得。</p>
+          </article>
+        </div>
+
+        <div class="evidence-table-wrap" style="margin-top:24px;">
+          <table>
+            <thead>
+              <tr>
+                <th>证据位置</th>
+                <th>公开可见内容</th>
+                <th>使用边界</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>主账号主页</td>
+                <td>账号名 UODO银饰；小红书号 63057318002；粉丝 9639；获赞与收藏 8902；主页可见笔记 15 条。<br><span class="pill">检索日期 2026-12-02</span></td>
+                <td>未见企业认证与线下地址，不判断资质和实体客流。</td>
+              </tr>
+              <tr>
+                <td>置顶笔记《长期主义的叠戴银镯》</td>
+                <td>2025-06-17 发布；590 赞、114 条评论、60 收藏；评论问题集中在工艺、足银、克重、开口闭口、男士款、购买渠道和叠戴重量。<br><span class="pill">检索日期 2026-12-02</span></td>
+                <td>评论反馈代表部分公开意向，不等同整体客户评价。</td>
+              </tr>
+              <tr>
+                <td>置顶笔记《DIY盘缠手链，手残党也能玩转》</td>
+                <td>2025-06-04 发布；商品卡标价 ¥489，领券再减 8，已售 1321；笔记说明 16.5cm、999 银、约 11g、佩戴轻盈且有手工感。<br><span class="pill">检索日期 2026-12-02</span></td>
+                <td>销量为商品卡公开显示；未取得毛利、退货和复购数据。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="strengths">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-no">02 / STRENGTHS</span>
+          <h2>门店公开优势分析</h2>
+          <p class="section-sub">优势判断围绕内容基础、信任表达、品类场景、爆款验证和内容风格展开。</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <span class="tag">优势 01</span>
+            <h3>已有内容账号基础</h3>
+            <p>近万粉丝和近万赞藏说明账号已经积累了一定内容触达；高互动置顶笔记的选题、款式组合和评论问题，可以成为后续内容选题表的直接来源。</p>
+          </article>
+          <article class="card">
+            <span class="tag">优势 02</span>
+            <h3>信任卖点表达明确</h3>
+            <p>主页公开强调真金真银、全国复检、假一赔十，直接回应银饰消费者常见的真假、分量和售后顾虑。后续需补齐凭证与执行规则。</p>
+            <p class="foot-note">注：以上为店铺公开宣传表述，检测凭证与售后执行规则仍待核验，不作为已确认事实。</p>
+          </article>
+          <article class="card">
+            <span class="tag">优势 03</span>
+            <h3>品类与场景覆盖较广</h3>
+            <p>公开内容覆盖手镯、手链、吊坠、项链、对戒、男士素圈；可按悦己自购、朋友礼物、情侣纪念和男士极简重新组织商品组合。</p>
+          </article>
+          <article class="card">
+            <span class="tag">优势 04</span>
+            <h3>已有爆款商品验证</h3>
+            <p>盘缠手链商品卡显示已售 1321，笔记和评论能看到重量、工艺、佩戴效果等反馈。这款商品的卖点表达、价格锚点和买家顾虑可被拆解复用。</p>
+          </article>
+          <article class="card">
+            <span class="tag">优势 05</span>
+            <h3>内容风格贴近目标人群</h3>
+            <p>内容围绕好看、好搭、手工感和小众风格展开，评论互动集中在具体购买问题，具备从兴趣流量转向咨询和成交的基础。</p>
+          </article>
+          <article class="card">
+            <span class="tag">可继续放大</span>
+            <h3>不需要脱离现有风格重造</h3>
+            <p>现有审美方向已经清晰，重点是补充参数说明、选购对比、售后保障和转化承接，而不是另起一套复杂品牌故事。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="issues">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-no">03 / OPPORTUNITIES</span>
+          <h2>待验证的问题与改进机会</h2>
+          <p class="section-sub">以下为公开信号推导出的假设，正式结论需要结合店主访谈、后台数据和到店观察校准。</p>
+        </div>
+        <div class="notice amber" style="margin-bottom:24px;">
+          <strong>口径提醒：</strong>本节所有“问题”均为待验证假设，未取得后台数据印证；不构成对店铺经营状况的定论。
+        </div>
+        <div class="grid-2">
+          <article class="card issue">
+            <div class="issue-title">
+              <h3>主页购买决策信息不完整</h3>
+              <p>材质、克重、尺寸、售后保养等关键信息分散。</p>
+            </div>
+            <div class="issue-body">
+              <div class="issue-block"><b>可能风险</b><span>新访客需要逐条翻笔记、反复问客服，咨询摩擦增加后，部分潜在客户会在成交前流失。</span></div>
+              <div class="issue-block"><b>建议方向</b><span>建立标准化商品信息卡，统一材质、克重、长度/手围、工艺、场景、保养、售后和发货周期。</span></div>
+            </div>
+          </article>
+
+          <article class="card issue">
+            <div class="issue-title">
+              <h3>评论问题未沉淀成内容资产</h3>
+              <p>同类购买问题在不同笔记评论区重复出现。</p>
+            </div>
+            <div class="issue-body">
+              <div class="issue-block"><b>可能风险</b><span>高意向咨询没有被整理成可复用选购指南，新访客看不到系统答案，客服也需要重复解释。</span></div>
+              <div class="issue-block"><b>建议方向</b><span>建立评论问题清单，每周选择高频问题做成笔记或合集，标题直接回答购买决策问题。</span></div>
+            </div>
+          </article>
+
+          <article class="card issue">
+            <div class="issue-title">
+              <h3>商品表达偏款式展示</h3>
+              <p>决策证据和参数对比不够集中。</p>
+            </div>
+            <div class="issue-body">
+              <div class="issue-block"><b>可能风险</b><span>款式吸引来的兴趣用户缺少足够证据打消顾虑，难以从“好看”推进到“下单”。</span></div>
+              <div class="issue-block"><b>建议方向</b><span>重点商品采用“场景吸引 + 参数证据 + 对比建议 + 售后保障”的内容结构。</span></div>
+            </div>
+          </article>
+
+          <article class="card issue">
+            <div class="issue-title">
+              <h3>人群分层不够显性</h3>
+              <p>自购、送礼、情侣、男士配饰混在同一套表达中。</p>
+            </div>
+            <div class="issue-body">
+              <div class="issue-block"><b>可能风险</b><span>不同人群购买理由不同，同一套话术难以同时打动，商品组合和卖点会显得分散。</span></div>
+              <div class="issue-block"><b>建议方向</b><span>定义悦己自购、礼物赠送、情侣纪念、男士配饰四类人群，分别设计卖点、标题和组合。</span></div>
+            </div>
+          </article>
+
+          <article class="card issue">
+            <div class="issue-title">
+              <h3>口碑沉淀与复购机制不足</h3>
+              <p>公开页面未见系统买家秀、保养回访和换款规则。</p>
+            </div>
+            <div class="issue-body">
+              <div class="issue-block"><b>可能风险</b><span>一次性成交后缺少二次触达，老客价值没有被持续经营，节日复购和转介绍机会被浪费。</span></div>
+              <div class="issue-block"><b>建议方向</b><span>先做售后保养卡、买家秀授权收集和节日新品提醒，再逐步建立复购与升级机制。</span></div>
+            </div>
+          </article>
+
+          <article class="card issue">
+            <div class="issue-title">
+              <h3>内容表现分化需后台验证</h3>
+              <p>置顶互动较高，其余多数笔记互动较低。</p>
+            </div>
+            <div class="issue-body">
+              <div class="issue-block"><b>可能风险</b><span>如果不看后台数据，容易把低互动简单归因于款式或文案，漏掉渠道、商品卡、评论回复等承接因素。</span></div>
+              <div class="issue-block"><b>建议方向</b><span>按曝光、收藏、评论、咨询、点击、成交六个环节记录数据，再判断问题出在内容还是转化承接。</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-no">04 / ROADMAP</span>
+          <h2>30 / 60 / 90 天低成本行动路线</h2>
+          <p class="section-sub">先补信息承接和选题闭环，再放大有效动作，最后建立复购回访与复盘机制。</p>
+        </div>
+        <div class="roadmap">
+          <article class="phase">
+            <div class="phase-head">
+              <span class="day">第 1–30 天</span>
+              <h3>补齐承接与选题闭环</h3>
+            </div>
+            <div class="phase-body">
+              <ul>
+                <li>建立重点商品标准化信息卡。</li>
+                <li>整理评论高频问题清单。</li>
+                <li>启动款式上手、材质工艺、场景礼物、买家口碑四条内容线。</li>
+                <li>设计入门、叠戴、礼物、男士四类商品组合。</li>
+                <li>形成咨询回复模板并记录未成交原因。</li>
+              </ul>
+              <div class="phase-output"><b>阶段产出</b>信息卡、问题清单、内容选题表、商品组合建议、回复模板。</div>
+              <div class="phase-metric"><b>检查指标</b>重点商品信息卡覆盖数；问题清单收录条数；四条内容线各上线条数；咨询回复中使用模板的比例。</div>
+            </div>
+          </article>
+
+          <article class="phase">
+            <div class="phase-head">
+              <span class="day">第 31–60 天</span>
+              <h3>放大有效内容，沉淀口碑</h3>
+            </div>
+            <div class="phase-body">
+              <ul>
+                <li>在授权后建立买家秀栏目并按款式、场景归类。</li>
+                <li>对封面、标题和首句做小范围对比测试。</li>
+                <li>按悦己、送礼、情侣、男士人群定向生产内容。</li>
+                <li>配套银饰保养、氧化处理、维修和改圈说明。</li>
+              </ul>
+              <div class="phase-output"><b>阶段产出</b>买家秀素材库、人群内容包、保养售后说明、首轮内容测试记录。</div>
+              <div class="phase-metric"><b>检查指标</b>获授权买家秀素材条数；封面/标题对比测试组数与收藏率变化；四类人群内容各产出条数；保养说明上线情况。</div>
+            </div>
+          </article>
+
+          <article class="phase">
+            <div class="phase-head">
+              <span class="day">第 61–90 天</span>
+              <h3>建立复购回访与数据复盘</h3>
+            </div>
+            <div class="phase-body">
+              <ul>
+                <li>围绕节日、生日、换季和新品节点分层回访老客。</li>
+                <li>提前布置礼物节点的商品组合和内容素材。</li>
+                <li>记录内容、咨询、转化、复购和效率指标。</li>
+                <li>把有复购意愿的客户沉淀到会员群或新品提醒列表。</li>
+              </ul>
+              <div class="phase-output"><b>阶段产出</b>老客回访机制、节日内容日历、经营复盘看板、私域沉淀规则。</div>
+              <div class="phase-metric"><b>检查指标</b>老客回访人数与响应率；节日节点内容按时上线率；复盘看板指标记录完整度；自愿进入私域的老客数。</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="proposal">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-no">05 / PROPOSAL VALUE</span>
+          <h2>为什么这套方案值得店主采纳</h2>
+          <p class="section-sub">方案围绕减少咨询摩擦、提高成交承接、沉淀口碑资产和经营复购展开，而不是堆砌空泛品牌建议。</p>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <h3>提案逻辑</h3>
+            <p>店主最关心咨询为什么没成交、哪些商品值得推、内容怎么带来订单、老客能不能再回来。本方案把公开流量、评论顾虑和商品承接串成闭环，每个建议都对应具体经营环节。</p>
+          </article>
+          <article class="card">
+            <h3>风险控制</h3>
+            <p>前 30 天主要补充信息卡、问题清单、选题和回复模板，不依赖大额广告投放。先用现有商品和内容验证有效动作，再决定是否增加投入。</p>
+          </article>
+        </div>
+
+        <div class="deliverables" style="margin-top:24px;">
+          <div class="deliverable"><span class="num">1</span><div><b>公开资料证据台账</b><span>记录页面事实、证据位置和不可推断事项。</span></div></div>
+          <div class="deliverable"><span class="num">2</span><div><b>优势与问题诊断表</b><span>区分公开观察、待验证假设和经营风险。</span></div></div>
+          <div class="deliverable"><span class="num">3</span><div><b>评论高频问题清单</b><span>沉淀材质、克重、尺寸、渠道、售后等咨询。</span></div></div>
+          <div class="deliverable"><span class="num">4</span><div><b>30/60/90 天行动排期</b><span>明确阶段任务、产出物和检查指标。</span></div></div>
+          <div class="deliverable"><span class="num">5</span><div><b>商品组合与内容选题建议</b><span>按人群和场景组织商品与内容。</span></div></div>
+          <div class="deliverable"><span class="num">6</span><div><b>咨询回复模板</b><span>确认问题、给出建议、引导下一步、记录原因。</span></div></div>
+          <div class="deliverable"><span class="num">7</span><div><b>复盘指标与口径表</b><span>覆盖内容、咨询、转化、经营和效率层级。</span></div></div>
+        </div>
+
+        <div class="tiers reveal">
+          <article class="card tier">
+            <span class="tag">层级一</span>
+            <h3>课程调研版</h3>
+            <p>完成公开诊断、问题清单和改进建议，不包含代运营。</p>
+          </article>
+          <article class="card tier">
+            <span class="tag">层级二</span>
+            <h3>30 天陪跑版</h3>
+            <p>协助内容选题、回复模板、商品组合和首轮复盘。</p>
+          </article>
+          <article class="card tier">
+            <span class="tag">层级三</span>
+            <h3>90 天复盘版</h3>
+            <p>按阶段跟踪内容、咨询、转化和复购数据，定期优化动作。</p>
+            <p class="foot-note">注：以上仅为合作层级示意，报价需与店主另议；在取得经营数据前，不预设营收提升幅度。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="interview">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-no">06 / INTERVIEW</span>
+          <h2>店主洽谈提纲与记录模板</h2>
+          <p class="section-sub">课程要求完成真实联系与洽谈；在沟通完成前，这里只提供提纲、开场白和空白记录模板，不代填店主答复。</p>
+        </div>
+
+        <div class="notice">
+          <strong>边界提醒：</strong>不要隐瞒学生调研身份，不索取无关客户隐私；引用店主原话前确认是否可以公开；未完成沟通前，店主观点栏保持“待访谈”。
+        </div>
+
+        <div class="grid-2" style="margin-top:24px;">
+          <article class="card">
+            <h3>首次联系开场白</h3>
+            <div class="quote">
+              老板您好，我是成都大学工商管理专业大三学生李雨桐。近期课程需要调研一家银饰门店的公开经营情况，我先查看了您的小红书账号和公开笔记，整理了一份低成本优化建议。想约您 20 分钟做一次线上或线下访谈，主要了解商品结构、客户反馈和当前经营难点。资料只用于课程分析，不会公开您的后台数据。如果方便，我可以先把访谈提纲发给您。
+            </div>
+          </article>
+          <article class="card">
+            <h3>建议访谈问题</h3>
+            <details open>
+              <summary>商品与价格</summary>
+              <div class="detail-body">
+                <ul class="source-list">
+                  <li>目前最主推的手镯、手链、吊坠分别是哪些？</li>
+                  <li>价格带如何分布，哪一类客单价最高？</li>
+                  <li>哪些商品回购或搭配购买最多？</li>
+                  <li>材质、克重、尺寸和复检凭证如何展示？</li>
+                </ul>
+              </div>
+            </details>
+            <details>
+              <summary>客户与场景</summary>
+              <div class="detail-body">
+                <ul class="source-list">
+                  <li>主要客户是自购、送礼、情侣还是男士配饰？</li>
+                  <li>客户最常问的问题是什么？</li>
+                  <li>哪些反馈会影响复购或转介绍？</li>
+                  <li>有没有典型好评或差评案例？</li>
+                </ul>
+              </div>
+            </details>
+            <details>
+              <summary>渠道与转化</summary>
+              <div class="detail-body">
+                <ul class="source-list">
+                  <li>客户主要来自小红书、直播间、商品卡、私信还是转介绍？</li>
+                  <li>哪类内容咨询多但成交少，主要卡点是什么？</li>
+                  <li>客服回复、下单流程和售后衔接是否顺畅？</li>
+                </ul>
+              </div>
+            </details>
+            <details>
+              <summary>经营约束与目标</summary>
+              <div class="detail-body">
+                <ul class="source-list">
+                  <li>现在最想解决流量、咨询转化、客单价还是复购？</li>
+                  <li>团队能投入多少时间做内容和客服？</li>
+                  <li>短期预算是否有限，更适合先做免费动作还是小额测试？</li>
+                </ul>
+              </div>
+            </details>
+          </article>
+        </div>
+
+        <div class="evidence-table-wrap" style="margin-top:24px;">
+          <table>
+            <thead>
+              <tr>
+                <th>记录项目</th>
+                <th>内容</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>沟通日期</td><td>待填写</td></tr>
+              <tr><td>沟通渠道</td><td>私信 / 电话 / 微信 / 到店 / 直播间</td></tr>
+              <tr><td>对方身份</td><td>店主 / 店长 / 客服 / 其他</td></tr>
+              <tr><td>沟通时长</td><td>待填写</td></tr>
+              <tr><td>核心答复 1</td><td>待填写</td></tr>
+              <tr><td>核心答复 2</td><td>待填写</td></tr>
+              <tr><td>待核实问题</td><td>待填写</td></tr>
+              <tr><td>后续动作</td><td>待填写</td></tr>
+              <tr><td>引用授权范围</td><td>待填写</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="sources">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-no">07 / SOURCES</span>
+          <h2>风险提示与资料来源</h2>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <h3>风险提示</h3>
+            <ul class="source-list">
+              <li>公开观察不能替代经营数据，正式结论需结合店主访谈和后台记录校准。</li>
+              <li>材质宣传需谨慎，页面引用店铺公开宣传时应核验检测凭证、售后规则和承诺边界。</li>
+              <li>增长建议只提供动作、指标和验证路径，不预设销售额或利润率提升。</li>
+              <li>本页面为个人课程项目展示，不包装成已付费商业咨询案例。</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>公开资料来源</h3>
+            <ol class="source-list">
+              <li>UODO银饰小红书主页：<a href="https://www.xiaohongshu.com/user/profile/66ef0240000000001d0338b2" target="_blank" rel="noopener">查看主页</a></li>
+              <li>《长期主义的叠戴银镯》：<a href="https://www.xiaohongshu.com/explore/6850da6a000000001200023c" target="_blank" rel="noopener">查看笔记</a></li>
+              <li>《DIY盘缠手链，手残党也能玩转》：<a href="https://www.xiaohongshu.com/explore/68404b2c000000000f030de5" target="_blank" rel="noopener">查看笔记</a></li>
+              <li>检索日期：2026-12-02</li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>李雨桐 · 工商管理课程项目 · UODO 银饰门店诊断方案 · 资料检索日期 2026-12-02</span>
+      <a href="../projects.html">返回个人项目</a>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" type="button" aria-label="返回顶部">↑</button>
+
+  <script>
+  (function () {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 进入视口的区块做轻微上浮动画
+    var revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window && !reduce) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      revealEls.forEach(function (el) { io.observe(el); });
+    } else {
+      revealEls.forEach(function (el) { el.classList.add('in'); });
+    }
+
+    // 导航随滚动高亮当前章节
+    var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+    var sections = links
+      .map(function (a) { return document.querySelector(a.getAttribute('href')); })
+      .filter(Boolean);
+    if ('IntersectionObserver' in window && sections.length) {
+      var spy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            links.forEach(function (a) {
+              a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
+            });
+          }
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      sections.forEach(function (s) { spy.observe(s); });
+    }
+
+    // 返回顶部按钮
+    var toTop = document.getElementById('toTop');
+    var onScroll = function () {
+      toTop.classList.toggle('show', window.scrollY > 600);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    toTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  })();
+  </script>
+  </body>
+  </html>
